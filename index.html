@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tucuxi — Wii software in Wii U mode</title>
+  <meta name="description" content="Tucuxi is an experimental compatibility layer that runs unmodified Wii programs inside an ordinary Wii U application, without switching to vWii.">
+  <link rel="canonical" href="https://dev.tucuxi-emu.app/">
+  <meta name="theme-color" content="#041b20">
+  <link rel="icon" type="image/png" href="assets/tucuxi-icon.png">
+  <link rel="apple-touch-icon" href="assets/tucuxi-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tucuxi — Wii software in Wii U mode">
+  <meta property="og:description" content="An experimental compatibility layer that runs unmodified Wii programs inside an ordinary Wii U application.">
+  <meta property="og:url" content="https://dev.tucuxi-emu.app/">
+  <meta property="og:image" content="https://dev.tucuxi-emu.app/assets/wiiu-console-threading-gamepad.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Tucuxi home">
+        <img src="assets/tucuxi-icon.png" alt="" width="32" height="32">
+        <span>Tucuxi</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#status">Status</a>
+        <a href="#how">How it works</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#try">Try it</a>
+      </nav>
+      <div class="header-actions">
+        <a class="ghost-link" href="https://github.com/tucuxi-emu/tucuxi">GitHub</a>
+        <a class="button button-small" href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Preview 0.1.1 · Wii-on-Wii-U compatibility layer</p>
+          <h1>
+            <span>Wii software,</span>
+            <span>without leaving</span>
+            <span class="accent">Wii U mode.</span>
+          </h1>
+          <p class="lede">Tucuxi is an experimental compatibility layer that runs unmodified Wii programs inside an ordinary Wii U application: a Broadway virtual machine, emulated IOS services, and a translation layer that turns the Wii&rsquo;s GX graphics into GX2.</p>
+          <p class="preview-note"><strong>Preview 0.1.1</strong> runs libogc console homebrew on a retail Wii U. It cannot run games yet, and there is no controller input or sound.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1">Download the preview <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md">Read the docs</a>
+          </div>
+          <p class="fine-print">Free software · GPLv2+ · No Nintendo code, firmware, keys or games</p>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-card">
+            <div class="hero-card-head">
+              <span><span class="live-dot" aria-hidden="true"></span>Retail Wii U · Aroma</span>
+              <span>GamePad</span>
+            </div>
+            <div class="screen-frame">
+              <img src="assets/wiiu-console-threading-gamepad.jpg" alt="The devkitPro threading demo's text console running on a Wii U GamePad through Tucuxi." width="854" height="480">
+            </div>
+            <figcaption>The devkitPro threading demo &mdash; an unmodified libogc console program &mdash; running inside Tucuxi. Its own framebuffer is scanned out and shown on the GamePad at 1&times;.</figcaption>
+            <div class="hero-metrics">
+              <div><strong>22.4</strong><span>MIPS recompiled</span></div>
+              <div><strong>60</strong><span>fps GX2 triangle</span></div>
+              <div><strong>234</strong><span>host tests</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What it is</p>
+          <h2>A Wii, recreated inside a Wii U application.</h2>
+        </div>
+
+        <div class="overview-grid">
+          <div class="prose">
+            <p>Tucuxi (<em>too-KOO-shee</em>) is an experimental compatibility layer for the Wii U. It runs Wii software in Wii U mode, as an ordinary Aroma application, instead of switching the console into vWii.</p>
+            <p>To do that, it recreates the machine a Wii program expects: a Broadway CPU, guest MEM1 and MEM2, the supervisor state, IOS services behind the real IPC interface, and the video interface that libogc programs drive directly. Graphics commands are captured from the guest and drawn with the Wii U&rsquo;s GX2 GPU.</p>
+            <p>The motivation is output and integration. vWii renders at the Wii&rsquo;s resolution and scales the picture; running Wii software in Wii U mode could offer better output, GamePad use and native Wii U features. It is hard: GX and GX2 are very different GPUs, and Wii software expects supervisor privileges, fixed addresses and direct hardware access that a Wii U application does not have.</p>
+          </div>
+
+          <aside class="name-card">
+            <img src="assets/tucuxi-icon.png" alt="" width="64" height="64">
+            <p class="kicker">The name</p>
+            <h3>A small river dolphin</h3>
+            <p><em>Tucuxi</em> is named after the small dolphin that lives in the Amazon and Orinoco. It is a nod to <a href="https://dolphin-emu.org/">Dolphin</a>, the Wii emulator for PCs; Tucuxi tries to do something similar on the console itself.</p>
+          </aside>
+        </div>
+
+        <div class="arch" role="list" aria-label="How a Wii program runs under Tucuxi">
+          <div class="arch-step" role="listitem">
+            <span class="arch-label">01 · Guest</span>
+            <strong>Wii program</strong>
+            <small>Unmodified PowerPC code built with devkitPPC and libogc.</small>
+          </div>
+          <div class="arch-step" role="listitem">
+            <span class="arch-label">02 · CPU</span>
+            <strong>Broadway VM</strong>
+            <small>Interpreter and same-ISA block recompiler, with guest memory and supervisor state.</small>
+          </div>
+          <div class="arch-step" role="listitem">
+            <span class="arch-label">03 · Services</span>
+            <strong>IOS + video</strong>
+            <small>IPC, ES, filesystem, emulated Bluetooth and the Wii video interface.</small>
+          </div>
+          <div class="arch-step" role="listitem">
+            <span class="arch-label">04 · Graphics</span>
+            <strong>GX → GX2</strong>
+            <small>GX command streams decoded and drawn by the Wii U GPU.</small>
+          </div>
+        </div>
+        <p class="arch-caption">Everything runs inside one ordinary Wii U application. No vWii switch, and no Nintendo firmware or keys.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="status">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="kicker">Status</p>
+            <h2>What works today</h2>
+            <p>Preview 0.1.1 runs unmodified libogc console homebrew on a retail Wii U. Simple GX programs draw through GX2. Games do not run yet.</p>
+          </div>
+          <div class="status-badge">
+            <span class="dot amber" aria-hidden="true"></span>
+            <div><strong>0.1.1 preview</strong><span>Released 16 December 2026</span></div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+              </span>
+              <span class="tag hw">Hardware verified</span>
+            </div>
+            <h3>CPU</h3>
+            <p>A Broadway interpreter with integer, floating point and paired singles, plus the supervisor model: SPRs, BATs, exceptions and the decrementer. A same-ISA block recompiler runs guest code natively on Espresso.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h10M7 14h10M8 18v3M12 18v3M16 18v3"/></svg>
+              </span>
+              <span class="tag hw">Hardware verified</span>
+            </div>
+            <h3>Memory</h3>
+            <p>Guest MEM1 and MEM2 are mapped into the Wii U address space with <code>OSMapMemory</code>. Programs run at the addresses they expect, with supervisor state modelled by the VM.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+              </span>
+              <span class="tag host">Host tested</span>
+            </div>
+            <h3>IOS</h3>
+            <p>An IPC mailbox with asynchronous replies and interrupts, an ES title ID, and <code>/dev/fs</code> with a NAND backed by an SD-card directory and a generated SYSCONF. There is also an emulated Bluetooth controller and <code>/dev/di</code> over a disc image on the host.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <span class="tag hw">Hardware verified</span>
+            </div>
+            <h3>Video</h3>
+            <p>Retrace interrupts are timed from the guest&rsquo;s own timing registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3L12 3Z"/><path d="M7.5 13h9"/></svg>
+              </span>
+              <span class="tag hw">Hardware verified</span>
+            </div>
+            <h3>Graphics</h3>
+            <p>GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, and TEV/BP state shadowing. The GX2 renderer draws coloured geometry; textures and TEV do not reach the screen yet.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16a8 8 0 1 0-16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="16" r="1"/></svg>
+              </span>
+              <span class="tag hw">Hardware verified</span>
+            </div>
+            <h3>Speed</h3>
+            <p><code>gx_cpu_bench</code> reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone &mdash; with the same checksum. Real games need several times more.</p>
+          </article>
+        </div>
+
+        <div class="notyet">
+          <span class="notyet-label">Not yet</span>
+          <span class="chip">Wii games</span>
+          <span class="chip">Controller input</span>
+          <span class="chip">Audio</span>
+          <span class="chip">Textures &amp; TEV on screen</span>
+          <span class="chip">EFB copies</span>
+          <span class="chip">Disc boot</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Translate the machine, then go fast.</h2>
+          <p>Tucuxi is built around one rule: correctness comes first, and every faster path is checked against the portable reference.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Correctness first</h3>
+            <p>A portable interpreter is the bring-up engine and the reference implementation. Every recompiled block and every device is tested against it before it reaches the console.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Recreate the environment</h3>
+            <p>Guest memory is mapped, supervisor state and hardware registers are modelled, and IOS services sit behind the real IPC interface &mdash; so unmodified software runs rather than being patched.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Translate graphics</h3>
+            <p>GX command streams are captured from the guest, decoded into draw packets, and drawn with GX2: the Wii&rsquo;s fixed-function pipeline translated for the Wii U GPU.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <h3>Then go fast</h3>
+            <p>Espresso runs Broadway&rsquo;s instruction set, so a same-ISA recompiler can pass most instructions through unchanged. It runs native blocks and falls back to the interpreter per instruction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="wrap">
+        <div class="hardware-panel">
+          <div class="hardware-copy">
+            <p class="kicker">On real hardware</p>
+            <h2>Checked on a retail <span class="nowrap">Wii&nbsp;U.</span></h2>
+            <p>Emulation is easy to fool on a host machine. Tucuxi&rsquo;s important results are run on a retail Wii U with Aroma, and the host VM and the console are expected to agree down to the benchmark checksum.</p>
+            <ul class="checklist">
+              <li>Unmodified libogc console programs reach <code>main</code> and draw their text.</li>
+              <li>The block recompiler runs <code>gx_cpu_bench</code> at 22.4 MIPS.</li>
+              <li>A libogc spinning triangle draws through GX2 at 60 fps.</li>
+            </ul>
+          </div>
+          <figure class="media">
+            <img src="assets/wiiu-gx-cpu-bench.gif" alt="A spinning triangle and performance counters from gx_cpu_bench, captured from a TV connected to a Wii U running Tucuxi." width="480" height="290" loading="lazy">
+            <figcaption><code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. This capture is the interpreter (7.5 fps); with the block recompiler the same benchmark runs at 42 fps.</figcaption>
+          </figure>
+        </div>
+
+        <div class="bench">
+          <div class="bench-head">
+            <div>
+              <p class="kicker">gx_cpu_bench</p>
+              <h3>Same program. Same checksum.</h3>
+            </div>
+            <span class="tag hw">Retail Wii U</span>
+          </div>
+          <div class="bench-grid">
+            <div class="bench-group">
+              <h4>Instructions per second</h4>
+              <div class="bar-row">
+                <span>Interpreter</span>
+                <span class="track"><span class="fill" style="--value:17.8%"></span></span>
+                <b>3.98 MIPS</b>
+              </div>
+              <div class="bar-row">
+                <span>Recompiler</span>
+                <span class="track"><span class="fill hot" style="--value:100%"></span></span>
+                <b>22.4 MIPS</b>
+              </div>
+            </div>
+            <div class="bench-group">
+              <h4>Frame rate</h4>
+              <div class="bar-row">
+                <span>Interpreter</span>
+                <span class="track"><span class="fill" style="--value:17.9%"></span></span>
+                <b>7.5 fps</b>
+              </div>
+              <div class="bar-row">
+                <span>Recompiler</span>
+                <span class="track"><span class="fill hot" style="--value:100%"></span></span>
+                <b>42 fps</b>
+              </div>
+            </div>
+          </div>
+          <p class="bench-note">Measured on a retail Wii U running Aroma. The recompiler emits native Espresso code; instructions without a native form fall back to the interpreter inside the block.</p>
+        </div>
+
+        <div class="proof-stats">
+          <div><strong>60 fps</strong><span>GX2 spinning triangle</span></div>
+          <div><strong>234</strong><span>host tests at 0.1.0</span></div>
+          <div><strong>11</strong><span>devkitPro examples build</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="roadmap">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="kicker">Roadmap</p>
+            <h2>From console text to Wii games.</h2>
+            <p>Milestones have exit criteria that are checked on hardware. M1 to M3 are in progress in parallel; M4 builds on all three, and M5 on M4.</p>
+          </div>
+          <a class="text-link" href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md">Full roadmap <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="milestones">
+          <div class="milestone">
+            <span class="mid">M0</span>
+            <div><h3>Foundations</h3><p>Unmodified libogc homebrew runs and draws on a Wii U.</p></div>
+            <span class="state done">Done</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M1</span>
+            <div><h3>Textured graphics</h3><p>Textures, TEV and raster state reach the screen.</p></div>
+            <span class="state started">Started</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M2</span>
+            <div><h3>Speed</h3><p>A same-ISA recompiler; the CPU benchmark at 60 fps.</p></div>
+            <span class="state started">Started</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M3</span>
+            <div><h3>Wii Remote input</h3><p>Guest WPAD reads a Wii Remote through the emulated Bluetooth stack.</p></div>
+            <span class="state started">Started</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M4</span>
+            <div><h3>Homebrew compatibility</h3><p>Real open-source homebrew runs: threads, storage, audio.</p></div>
+            <span class="state planned">Planned</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M5</span>
+            <div><h3>Disc boot</h3><p>A disc image you own boots to its title screen.</p></div>
+            <span class="state planned">Planned</span>
+          </div>
+          <div class="milestone">
+            <span class="mid">M6</span>
+            <div><h3>First release</h3><p>Something people can install and use without building anything.</p></div>
+            <span class="state planned">Planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Try it</p>
+          <h2>Run a Wii program on your Wii U.</h2>
+          <p>The preview ships as <code>vm_test.wuhb</code>, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.</p>
+        </div>
+
+        <div class="try-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>On a Wii U</h3>
+              <span class="tag">4 steps</span>
+            </div>
+            <ol class="steps-list">
+              <li>Install <a href="https://aroma.foryour.cafe/">Aroma</a> on the Wii U.</li>
+              <li>Copy <code>vm_test.wuhb</code> to <code>sd:/wiiu/apps/</code>.</li>
+              <li>Copy a Wii <code>.dol</code> &mdash; or the included <code>console_demo.dol</code> &mdash; to <code>sd:/wiiu/vm/test.dol</code>.</li>
+              <li>Launch <strong>vm_test</strong> from the Wii U Menu. HOME leaves.</li>
+            </ol>
+            <p class="panel-note">This is a test harness, not a launcher: it runs one program from a fixed path and writes <code>sd:/vm_test.txt</code> when the program ends.</p>
+            <div class="download-row">
+              <a class="button button-small" href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/vm_test.wuhb">Download vm_test.wuhb <span>3.1 MB</span></a>
+              <a class="text-link" href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/console_demo.dol">console_demo.dol <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="callout"><strong>No input yet.</strong> A program that waits for a button waits forever. The Wii Remote demo shows &ldquo;Disconnected&rdquo;.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>On your computer</h3>
+              <span class="tag host">Host VM</span>
+            </div>
+            <p>Build the host VM and run every C and Python test. No devkitPro installation is needed.</p>
+            <pre><code>tools/check.sh</code></pre>
+            <p>Then run a Wii program through the interpreter:</p>
+            <pre><code>cpu/build/run_guest program.dol 150000000</code></pre>
+            <p>Set <code>WII_XFB_DUMP</code> to save what the program shows:</p>
+            <pre><code>WII_XFB_DUMP=screen.ppm cpu/build/run_guest program.dol</code></pre>
+            <p class="fine">Requires CMake, a C11 compiler and Python 3.</p>
+          </div>
+        </div>
+
+        <p class="try-footnote">Testing on a Wii U? <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/hardware-testing.md">Hardware reports</a> are one of the most useful contributions to the project.</p>
+      </div>
+    </section>
+
+    <section class="section" id="open">
+      <div class="wrap">
+        <div class="open-grid">
+          <article class="open-card">
+            <p class="kicker">How it is built</p>
+            <h2>Human-designed.<br>AI-implemented.<br>Hardware-checked.</h2>
+            <p>The architecture and major engineering decisions are the maintainer&rsquo;s. Most of the code is written by AI coding agents working under that direction, then reviewed, covered by host tests, and verified on a retail Wii U. Nothing reaches <code>main</code> without a pull request.</p>
+            <a class="text-link" href="https://github.com/tucuxi-emu/tucuxi/blob/main/README.md#how-this-project-is-built-ai-disclosure">Read the full disclosure <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="open-card">
+            <p class="kicker">License</p>
+            <h2>Free software, built to stay open.</h2>
+            <p>Tucuxi is released under the GNU General Public License, version 2 or later. That keeps it compatible with Dolphin&rsquo;s license, so code can move between the two projects in either direction.</p>
+            <a class="text-link" href="https://github.com/tucuxi-emu/tucuxi/blob/main/LICENSE">Read the license <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/tucuxi-icon.png" alt="" width="32" height="32">
+          <span>Tucuxi</span>
+        </a>
+        <p>Wii software in Wii U mode. An experimental compatibility layer, built in the open.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Project</h3>
+        <a href="https://github.com/tucuxi-emu/tucuxi">Source code</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/releases">Releases</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md">Documentation</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md">Roadmap</a>
+      </div>
+      <div class="footer-links">
+        <h3>Contribute</h3>
+        <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/issues?q=is%3Aopen+label%3A%22good+first+issue%22">Good first issues</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+        <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/hardware-testing.md">Hardware testing</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Wii, Wii U and related names are trademarks of Nintendo. Tucuxi is not affiliated with or endorsed by Nintendo. It contains no Nintendo code, firmware, keys or games.</p>
+      <p>© 2026 Tucuxi contributors · Tucuxi is GPLv2+</p>
+    </div>
+  </footer>
+</body>
+</html>
