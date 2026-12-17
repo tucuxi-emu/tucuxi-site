@@ -51,7 +51,7 @@
             <span class="accent">Wii U mode.</span>
           </h1>
           <p class="lede">Tucuxi is an experimental compatibility layer that runs unmodified Wii programs inside an ordinary Wii U application: a Broadway virtual machine, emulated IOS services, and a translation layer that turns the Wii&rsquo;s GX graphics into GX2.</p>
-          <p class="preview-note"><strong>Preview 0.1.1</strong> runs libogc console homebrew on a retail Wii U. It cannot run games yet, and there is no controller input or sound.</p>
+          <p class="preview-note"><strong>Preview 0.1.1</strong> runs real, unmodified libogc homebrew on a retail Wii U &mdash; the devkitPro threading demo is one example. It cannot run games yet, and there is no controller input or sound.</p>
           <div class="hero-actions">
             <a class="button" href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1">Download the preview <span aria-hidden="true">→</span></a>
             <a class="button secondary" href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md">Read the docs</a>
@@ -68,7 +68,7 @@
             <div class="screen-frame">
               <img src="assets/wiiu-console-threading-gamepad.jpg" alt="The devkitPro threading demo's text console running on a Wii U GamePad through Tucuxi." width="854" height="480">
             </div>
-            <figcaption>The devkitPro threading demo &mdash; an unmodified libogc console program &mdash; running inside Tucuxi. Its own framebuffer is scanned out and shown on the GamePad at 1&times;.</figcaption>
+            <figcaption>The devkitPro threading demo &mdash; real, unmodified libogc homebrew &mdash; running inside Tucuxi. Its own framebuffer is scanned out and shown on the GamePad at 1&times;.</figcaption>
             <div class="hero-metrics">
               <div><strong>22.4</strong><span>MIPS recompiled</span></div>
               <div><strong>60</strong><span>fps GX2 triangle</span></div>
@@ -133,7 +133,7 @@
           <div>
             <p class="kicker">Status</p>
             <h2>What works today</h2>
-            <p>Preview 0.1.1 runs unmodified libogc console homebrew on a retail Wii U. Simple GX programs draw through GX2. Games do not run yet.</p>
+            <p>Preview 0.1.1 runs unmodified libogc homebrew on a retail Wii U, including the devkitPro threading demo. Simple GX programs draw through GX2. Games do not run yet.</p>
           </div>
           <div class="status-badge">
             <span class="dot amber" aria-hidden="true"></span>
@@ -262,7 +262,7 @@
             <h2>Checked on a retail <span class="nowrap">Wii&nbsp;U.</span></h2>
             <p>Emulation is easy to fool on a host machine. Tucuxi&rsquo;s important results are run on a retail Wii U with Aroma, and the host VM and the console are expected to agree down to the benchmark checksum.</p>
             <ul class="checklist">
-              <li>Unmodified libogc console programs reach <code>main</code> and draw their text.</li>
+              <li>Unmodified libogc programs &mdash; including the devkitPro threading demo &mdash; reach <code>main</code> and draw their text.</li>
               <li>The block recompiler runs <code>gx_cpu_bench</code> at 22.4 MIPS.</li>
               <li>A libogc spinning triangle draws through GX2 at 60 fps.</li>
             </ul>
@@ -354,7 +354,7 @@
           </div>
           <div class="milestone">
             <span class="mid">M4</span>
-            <div><h3>Homebrew compatibility</h3><p>Real open-source homebrew runs: threads, storage, audio.</p></div>
+            <div><h3>Homebrew compatibility</h3><p>More open-source homebrew runs and is playable: threads, storage, audio.</p></div>
             <span class="state planned">Planned</span>
           </div>
           <div class="milestone">
