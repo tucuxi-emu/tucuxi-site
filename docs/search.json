@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tucuxi",
+    "section": "",
+    "text": "Tucuxi (too-KOO-shee) is an experimental compatibility layer for the Wii U. It runs Wii software in Wii U mode, as an ordinary Aroma application, instead of switching the console into vWii.\nTo do that, it recreates the machine a Wii program expects: a Broadway CPU, guest MEM1 and MEM2, the supervisor state, IOS services behind the real IPC interface, and the video interface that libogc programs drive directly. Graphics commands are captured from the guest and drawn with the Wii U’s GX2 GPU.\nThe name is a small river dolphin, a nod to Dolphin, the Wii emulator for PCs."
+  },
+  {
+    "objectID": "index.html#status",
+    "href": "index.html#status",
+    "title": "Tucuxi",
+    "section": "What works today",
+    "text": "What works today\nPreview 0.1.1 runs real, unmodified libogc homebrew on a retail Wii U, including the devkitPro threading demo. Simple GX programs draw through GX2. Games do not run yet.\n\nCPU. Broadway interpreter with integer, floating point and paired singles, plus the supervisor model: SPRs, BATs, exceptions and the decrementer. A same-ISA block recompiler runs guest code natively on Espresso. Hardware verified.\nMemory. Guest MEM1 and MEM2 are mapped into the Wii U address space with OSMapMemory. Programs run at the addresses they expect, with supervisor state modelled by the VM. Hardware verified.\nIOS. IPC mailbox with asynchronous replies and interrupts, an ES title ID, /dev/fs with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and /dev/di over a disc image on the host. Host tested.\nVideo. Retrace interrupts are timed from the guest’s own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad. Hardware verified.\nGraphics. GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, and TEV/BP state shadowing. The GX2 renderer draws coloured geometry; textures and TEV do not reach the screen yet. Hardware verified.\nSpeed. gx_cpu_bench reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Same checksum. Hardware verified.\n\nNot yet: Wii games, controller input, audio, textures and TEV on screen, EFB copies, disc boot."
+  },
+  {
+    "objectID": "index.html#hardware",
+    "href": "index.html#hardware",
+    "title": "Tucuxi",
+    "section": "On real hardware",
+    "text": "On real hardware\nEmulation is easy to fool on a host machine. Tucuxi’s important results are run on a retail Wii U with Aroma, and the host VM and the console are expected to agree down to the benchmark checksum.\n\n\n\n\n\n\nFigure 2: gx_cpu_bench drawing through GX2 on a retail Wii U. This capture is the interpreter (7.5 fps); with the block recompiler the same benchmark runs at 42 fps.\n\n\n\n\n\n\nRun\nInstructions per second\nFrame rate\n\n\n\n\nInterpreter\n3.98 MIPS\n7.5 fps\n\n\nBlock recompiler\n22.4 MIPS\n42 fps\n\n\n\nMeasured on a retail Wii U running Aroma. Both runs produce the same checksum."
+  },
+  {
+    "objectID": "index.html#how",
+    "href": "index.html#how",
+    "title": "Tucuxi",
+    "section": "How it works",
+    "text": "How it works\n\nCorrectness first. A portable interpreter is the bring-up engine and the reference implementation. Every recompiled block and every device is tested against it before it reaches the console.\nRecreate the environment. Guest memory is mapped, supervisor state and hardware registers are modelled, and IOS services sit behind the real IPC interface, so unmodified software runs rather than being patched.\nTranslate graphics. GX command streams are captured from the guest, decoded into draw packets, and drawn with GX2.\nThen go fast. Espresso runs Broadway’s instruction set, so a same-ISA recompiler can pass most instructions through unchanged. It runs native blocks and falls back to the interpreter per instruction."
+  },
+  {
+    "objectID": "index.html#roadmap",
+    "href": "index.html#roadmap",
+    "title": "Tucuxi",
+    "section": "Roadmap",
+    "text": "Roadmap\n\nM0 Foundations — Done. Unmodified libogc homebrew runs and draws on a Wii U.\nM1 Textured graphics — Started. Textures, TEV and raster state reach the screen.\nM2 Speed — Started. A same-ISA recompiler; the CPU benchmark at 60 fps.\nM3 Wii Remote input — Started. Guest WPAD reads a Wii Remote through the emulated Bluetooth stack.\nM4 Homebrew compatibility — Planned. More open-source homebrew runs and is playable: threads, storage, audio.\nM5 Disc boot — Planned. A disc image you own boots to its title screen.\nM6 First release — Planned. Something people can install and use without building anything."
+  },
+  {
+    "objectID": "index.html#try",
+    "href": "index.html#try",
+    "title": "Tucuxi",
+    "section": "Try it",
+    "text": "Try it\nThe preview ships as vm_test.wuhb, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.\n\nInstall Aroma.\nCopy vm_test.wuhb to sd:/wiiu/apps/.\nCopy a Wii .dol — or the included console_demo.dol — to sd:/wiiu/vm/test.dol.\nLaunch vm_test from the Wii U Menu. HOME leaves.\n\nDownload vm_test.wuhb (3.1 MB) console_demo.dol\n\n\n\n\n\n\nWarning\n\n\n\nNo input yet. A program that waits for a button waits forever. The Wii Remote demo shows “Disconnected”."
+  },
+  {
+    "objectID": "index.html#build",
+    "href": "index.html#build",
+    "title": "Tucuxi",
+    "section": "Build from source",
+    "text": "Build from source\nOn Linux or macOS with CMake, a C11 compiler and Python 3, run the host VM and every C and Python test:\ntools/check.sh\nRun a Wii program through the interpreter:\ncpu/build/run_guest program.dol 150000000\nSet WII_XFB_DUMP to save what the program shows:\nWII_XFB_DUMP=screen.ppm cpu/build/run_guest program.dol"
+  },
+  {
+    "objectID": "index.html#how-built",
+    "href": "index.html#how-built",
+    "title": "Tucuxi",
+    "section": "How it is built",
+    "text": "How it is built\nTucuxi is human-designed and AI-implemented, and it is checked on real hardware. The architecture and major engineering decisions are the maintainer’s. Most of the code is written by AI coding agents under that direction, then reviewed, covered by host tests, and verified on a retail Wii U. Nothing reaches main without a pull request.\nRead the full disclosure."
+  },
+  {
+    "objectID": "index.html#license",
+    "href": "index.html#license",
+    "title": "Tucuxi",
+    "section": "License",
+    "text": "License\nTucuxi is free software under the GNU General Public License, version 2 or later. That keeps it compatible with Dolphin’s license, so code can move between the projects in either direction."
+  }
+]

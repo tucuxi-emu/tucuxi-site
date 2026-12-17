@@ -1,18 +1,28 @@
 # tucuxi-site
 
-Landing page for [Tucuxi](https://github.com/tucuxi-emu/tucuxi), an experimental
-compatibility layer that runs Wii software in Wii U mode.
+Quarto source for the [Tucuxi](https://github.com/tucuxi-emu/tucuxi) website.
+The built site is committed in `docs/`; GitHub Pages publishes `main` from
+`/docs`.
 
-Static HTML and CSS, no build step and no external font or script dependencies.
-Open `index.html` directly, or serve the directory:
+## Edit
+
+- `index.qmd` — page content
+- `_quarto.yml` — site configuration
+- `custom.scss` — theme colors and typography
+- `assets/` — images used by the page
+
+## Build
+
+Install [Quarto](https://quarto.org/) 1.11.9, then:
 
 ```sh
-python3 -m http.server 8000
+quarto render
 ```
 
-Deploy by publishing the repository root with GitHub Pages. The intended custom
-domain is `dev.tucuxi-emu.app`; that needs the Pages custom-domain setting and
-DNS configured separately.
+The output goes to `docs/`. For a live preview:
 
-Content follows the project at v0.1.1. Images are copied from
-`tucuxi/docs/images/` and credited upstream in `THIRD_PARTY.md`.
+```sh
+quarto preview
+```
+
+`CNAME` and `favicon.ico` are copied into the output as project resources.
