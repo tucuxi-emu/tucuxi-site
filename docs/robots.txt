@@ -1,1 +1,1 @@
-Sitemap: https://dev.tucuxi-emu.app/sitemap.xml
+Sitemap: https://www.tucuxi-emu.app/sitemap.xml

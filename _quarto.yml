@@ -8,7 +8,7 @@ project:
 
 website:
   title: "Tucuxi"
-  site-url: https://dev.tucuxi-emu.app
+  site-url: https://www.tucuxi-emu.app
   favicon: favicon.ico
   image: assets/wiiu-console-threading-gamepad.jpg
   search: false
@@ -20,13 +20,15 @@ website:
     left:
       - text: "Overview"
         href: index.qmd
+      - text: "Compatibility"
+        href: https://compat.tucuxi-emu.app/
+      - text: "Docs"
+        href: https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md
       - text: "GitHub"
         href: https://github.com/tucuxi-emu/tucuxi
     right:
-      - text: "Docs"
-        href: https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md
       - text: "Download"
-        href: https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.2.1
+        href: https://github.com/tucuxi-emu/tucuxi/releases
   page-footer:
     left: "Tucuxi is not affiliated with or endorsed by Nintendo. Wii and Wii U are trademarks of Nintendo."
     right: "[GPLv2+](https://github.com/tucuxi-emu/tucuxi/blob/main/LICENSE)"
