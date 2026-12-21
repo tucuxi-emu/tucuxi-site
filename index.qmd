@@ -20,7 +20,7 @@ Use vWii or [Dolphin](https://dolphin-emu.org/) on a PC. Tucuxi is not an altern
 
 If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open **Tucuxi** from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.
 
-[Download 0.3.0](https://github.com/tucuxi-emu/tucuxi/releases/latest){.btn .btn-primary .btn-sm}
+[Download 0.3.0](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.3.0){.btn .btn-primary .btn-sm}
 [How to install it](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md){.btn .btn-outline-secondary .btn-sm}
 [What runs today](https://compat.tucuxi-emu.app/){.btn .btn-outline-secondary .btn-sm}
 
