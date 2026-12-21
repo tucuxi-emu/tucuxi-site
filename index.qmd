@@ -1,12 +1,14 @@
 ---
 title: "Tucuxi"
 subtitle: "Wii software in Wii U mode"
-description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is very early and cannot run games yet."
+description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is early and cannot run games yet."
 ---
 
 Tucuxi (*too-KOO-shee*) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.
 
-It is very early. At the moment it runs a few small homebrew programs and cannot run Wii games. There is no sound yet.
+It is still early. Tucuxi gives you a menu of homebrew apps, an SD card and a network connection for each program, and LibreShop so you can install more from the console itself. It cannot run Wii games, and there is no sound yet.
+
+The current release is **0.3.0**, a preview.
 
 ::: {.callout-note}
 ## If you want to play Wii games
@@ -16,9 +18,9 @@ Use vWii or [Dolphin](https://dolphin-emu.org/) on a PC. Tucuxi is not an altern
 
 ## Can I try it? {#try}
 
-If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. It takes a few minutes, and you can remove it from the SD card afterwards.
+If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open **Tucuxi** from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.
 
-[Download the preview](https://github.com/tucuxi-emu/tucuxi/releases){.btn .btn-primary .btn-sm}
+[Download 0.3.0](https://github.com/tucuxi-emu/tucuxi/releases/latest){.btn .btn-primary .btn-sm}
 [How to install it](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md){.btn .btn-outline-secondary .btn-sm}
 [What runs today](https://compat.tucuxi-emu.app/){.btn .btn-outline-secondary .btn-sm}
 
@@ -26,10 +28,11 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 
 ## What it does today {#status}
 
-- Runs a small number of unmodified Wii homebrew programs on a retail console.
-- Draws their graphics on the TV and the GamePad.
-- Uses the GamePad's buttons as the program's Wii Remote.
-- Two sample programs in the download let you see it working straight away.
+- Starts unmodified Wii homebrew from a menu, and comes back to the menu when a program exits.
+- Gives each program its own SD card and a network connection.
+- Includes LibreShop, so you can download and install homebrew on the console.
+- Draws the program's graphics on the TV and the GamePad, and uses the GamePad's buttons as its Wii Remote.
+- Comes with sample programs, so you can see it working straight away.
 
 ## What it does not do yet {#limits}
 
@@ -37,11 +40,11 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 - **Sound.** Audio is emulated but not played.
 - **Motion controls.** Buttons work; pointing and shaking do not.
 - **Discs.** It runs programs from your SD card, not from a disc.
-- **Most homebrew.** A handful of programs work. The [compatibility list](https://compat.tucuxi-emu.app/) shows every one that has been tried and what happened.
+- **Most homebrew.** A few programs work well; many are slow, draw incorrectly, or do not start. The [compatibility list](https://compat.tucuxi-emu.app/) shows every one that has been tried and what happened.
 
 ## Where the project is going {#roadmap}
 
-Next is making installation simple: one archive to extract onto your SD card, a menu to pick programs from, and LibreShop included so you can download more homebrew from the console itself. Then the slower work of making more programs run properly, and eventually starting a game.
+Next is sound, speed and compatibility: making the programs that already start run at a usable frame rate, and getting more of them to start at all. Disc boot, and eventually games, come after that.
 
 The [roadmap](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md) has the detail, and the [issue tracker](https://github.com/tucuxi-emu/tucuxi/issues) is where the work is.
 

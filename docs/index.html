@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is very early and cannot run games yet.">
+<meta name="description" content="Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is early and cannot run games yet.">
 
 <title>Tucuxi</title>
 <style>
@@ -156,7 +156,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Tucuxi (<em>too-KOO-shee</em>) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.</p>
-<p>It is very early. At the moment it runs a few small homebrew programs and cannot run Wii games. There is no sound yet.</p>
+<p>It is still early. Tucuxi gives you a menu of homebrew apps, an SD card and a network connection for each program, and LibreShop so you can install more from the console itself. It cannot run Wii games, and there is no sound yet.</p>
+<p>The current release is <strong>0.3.0</strong>, a preview.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -172,8 +173,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="try" class="level2">
 <h2 class="anchored" data-anchor-id="try">Can I try it?</h2>
-<p>If you have a retail Wii U with <a href="https://aroma.foryour.cafe/">Aroma</a> and an SD card, yes. It takes a few minutes, and you can remove it from the SD card afterwards.</p>
-<p><a href="https://github.com/tucuxi-emu/tucuxi/releases" class="btn btn-primary btn-sm">Download the preview</a> <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md" class="btn btn-outline-secondary btn-sm">How to install it</a> <a href="https://compat.tucuxi-emu.app/" class="btn btn-outline-secondary btn-sm">What runs today</a></p>
+<p>If you have a retail Wii U with <a href="https://aroma.foryour.cafe/">Aroma</a> and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open <strong>Tucuxi</strong> from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.</p>
+<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/latest" class="btn btn-primary btn-sm">Download 0.3.0</a> <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md" class="btn btn-outline-secondary btn-sm">How to install it</a> <a href="https://compat.tucuxi-emu.app/" class="btn btn-outline-secondary btn-sm">What runs today</a></p>
 <div id="fig-threading" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-threading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -188,10 +189,11 @@ Figure&nbsp;1: The devkitPro threading demo — real, unmodified libogc homebrew
 <section id="status" class="level2">
 <h2 class="anchored" data-anchor-id="status">What it does today</h2>
 <ul>
-<li>Runs a small number of unmodified Wii homebrew programs on a retail console.</li>
-<li>Draws their graphics on the TV and the GamePad.</li>
-<li>Uses the GamePad’s buttons as the program’s Wii Remote.</li>
-<li>Two sample programs in the download let you see it working straight away.</li>
+<li>Starts unmodified Wii homebrew from a menu, and comes back to the menu when a program exits.</li>
+<li>Gives each program its own SD card and a network connection.</li>
+<li>Includes LibreShop, so you can download and install homebrew on the console.</li>
+<li>Draws the program’s graphics on the TV and the GamePad, and uses the GamePad’s buttons as its Wii Remote.</li>
+<li>Comes with sample programs, so you can see it working straight away.</li>
 </ul>
 </section>
 <section id="limits" class="level2">
@@ -201,12 +203,12 @@ Figure&nbsp;1: The devkitPro threading demo — real, unmodified libogc homebrew
 <li><strong>Sound.</strong> Audio is emulated but not played.</li>
 <li><strong>Motion controls.</strong> Buttons work; pointing and shaking do not.</li>
 <li><strong>Discs.</strong> It runs programs from your SD card, not from a disc.</li>
-<li><strong>Most homebrew.</strong> A handful of programs work. The <a href="https://compat.tucuxi-emu.app/">compatibility list</a> shows every one that has been tried and what happened.</li>
+<li><strong>Most homebrew.</strong> A few programs work well; many are slow, draw incorrectly, or do not start. The <a href="https://compat.tucuxi-emu.app/">compatibility list</a> shows every one that has been tried and what happened.</li>
 </ul>
 </section>
 <section id="roadmap" class="level2">
 <h2 class="anchored" data-anchor-id="roadmap">Where the project is going</h2>
-<p>Next is making installation simple: one archive to extract onto your SD card, a menu to pick programs from, and LibreShop included so you can download more homebrew from the console itself. Then the slower work of making more programs run properly, and eventually starting a game.</p>
+<p>Next is sound, speed and compatibility: making the programs that already start run at a usable frame rate, and getting more of them to start at all. Disc boot, and eventually games, come after that.</p>
 <p>The <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md">roadmap</a> has the detail, and the <a href="https://github.com/tucuxi-emu/tucuxi/issues">issue tracker</a> is where the work is.</p>
 </section>
 <section id="how-built" class="level2">
