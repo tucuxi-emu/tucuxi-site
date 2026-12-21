@@ -1,0 +1,88 @@
+---
+title: "How Tucuxi works"
+subtitle: "Technical detail"
+description-meta: "The engineering behind Tucuxi: CPU and memory emulation, IOS services, GX to GX2 graphics translation, benchmarks, and building from source."
+---
+
+This page is the engineering detail. If you just want to know what Tucuxi is and whether you can use it, start on the [overview page](index.html) instead.
+
+Tucuxi recreates the machine a Wii program expects: a Broadway CPU, guest MEM1 and MEM2, the supervisor state, IOS services behind the real IPC interface, and the video interface that libogc programs drive directly. Graphics commands are captured from the guest and drawn with the Wii U's GX2 GPU.
+
+## What works {#status}
+
+Everything below has been run on a retail Wii U with Aroma, not only on a host machine.
+
+- **CPU.** Broadway interpreter with integer, floating point and paired singles, plus the supervisor model: SPRs, BATs, exceptions and the decrementer. A same-ISA block recompiler runs guest code natively on Espresso.
+- **Memory.** Guest MEM1 and MEM2 are mapped into the Wii U address space with `OSMapMemory`. Programs run at the addresses they expect, with supervisor state modelled by the VM.
+- **IOS.** IPC mailbox with asynchronous replies and interrupts, an ES title ID, `/dev/fs` with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and `/dev/di` over a disc image on the host.
+- **Video.** Retrace interrupts are timed from the guest's own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad.
+- **Graphics.** GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. EFB copies are captured.
+- **Input.** The GamePad's buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead.
+
+**Not yet:** Wii games, audio output, guest SD card and network in the released build, motion controls, disc boot, culling and logic ops.
+
+## Benchmarks {#hardware}
+
+Emulation is easy to fool on a host machine, so the results that matter are checked on a retail console. The host VM and the Wii U are expected to agree down to the checksum.
+
+![`gx_cpu_bench` drawing through GX2 on a retail Wii U. This capture is the interpreter (7.5 fps); with the block recompiler the same benchmark runs at 42 fps.](assets/wiiu-gx-cpu-bench.gif){#fig-bench fig-align="center"}
+
+| Run | Instructions per second | Frame rate |
+|:--|--:|--:|
+| Interpreter | 3.98 MIPS | 7.5 fps |
+| Block recompiler | 22.4 MIPS | 42 fps |
+
+Measured on a retail Wii U running Aroma. Both runs produce the same checksum.
+
+## How it works {#how}
+
+1. **Correctness first.** A portable interpreter is the bring-up engine and the reference implementation. Every recompiled block and every device is tested against it before it reaches the console.
+2. **Recreate the environment.** Guest memory is mapped, supervisor state and hardware registers are modelled, and IOS services sit behind the real IPC interface, so unmodified software runs rather than being patched.
+3. **Translate graphics.** GX command streams are captured from the guest, decoded into draw packets, and drawn with GX2.
+4. **Then go fast.** Espresso runs Broadway's instruction set, so a same-ISA recompiler can pass most instructions through unchanged. It runs native blocks and falls back to the interpreter per instruction.
+
+## In development {#development}
+
+On `main`, not yet in a release:
+
+- **A launcher menu.** Tucuxi lists the homebrew on the Wii's SD card by its `meta.xml` name and version, hands the chosen program to Tucuxi VM, and returns to the menu when it exits.
+- **An SD card and a network for programs.** The Wii's SD card is a folder on the Wii U's card, and guest sockets resolve host names and transfer data — enough for LibreShop to browse the Open Shop Channel, install an app, and have it appear in the launcher.
+- **One archive per release.** The next release extracts onto the root of the SD card with the launcher, the VM, sample programs, LibreShop and a guide, instead of loose files.
+
+## Roadmap {#roadmap}
+
+| Stage | State | What it means |
+|:--|:--|:--|
+| M0 Foundations | Reached | Unmodified libogc homebrew runs and draws on a Wii U. |
+| M1 Textured graphics | Reached | Textures, TEV and raster state reach the screen. |
+| M2 Speed | In progress | About 22 MIPS today; the 60 fps target is not met. |
+| M3 Wii Remote input | Partial | Buttons work. Motion and IR are open. |
+| M4 Homebrew compatibility | Started | More open-source homebrew runs and is playable: threads, storage, audio. |
+| M5 Disc boot | Planned | A disc image you own boots to its title screen. |
+| M6 First release | Planned | Something people can install and use without building anything. |
+
+## Building it yourself {#build}
+
+On Linux or macOS with CMake, a C11 compiler and Python 3, run the host VM and every C and Python test:
+
+```sh
+tools/check.sh
+```
+
+Run a Wii program through the interpreter:
+
+```sh
+cpu/build/run_guest program.dol 150000000
+```
+
+Set `WII_XFB_DUMP` to save what the program shows:
+
+```sh
+WII_XFB_DUMP=screen.ppm cpu/build/run_guest program.dol
+```
+
+The [source](https://github.com/tucuxi-emu/tucuxi) has the build docs, the architecture decision records under `docs/decisions/`, and the hardware testing guide.
+
+## License {#license}
+
+Tucuxi is free software under the [GNU General Public License, version 2 or later](https://github.com/tucuxi-emu/tucuxi/blob/main/LICENSE). That keeps it compatible with Dolphin's license, so code can move between the projects in either direction.

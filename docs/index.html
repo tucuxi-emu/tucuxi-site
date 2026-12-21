@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Tucuxi is an experimental compatibility layer that runs unmodified Wii programs inside an ordinary Wii U application.">
+<meta name="description" content="Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is very early and cannot run games yet.">
 
 <title>Tucuxi</title>
 <style>
@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -157,15 +122,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Contents</h2>
    
   <ul class="collapse">
-  <li><a href="#start" id="toc-start" class="nav-link active" data-scroll-target="#start">Start here</a></li>
-  <li><a href="#status" id="toc-status" class="nav-link" data-scroll-target="#status">What works, and what doesn’t</a></li>
-  <li><a href="#hardware" id="toc-hardware" class="nav-link" data-scroll-target="#hardware">On real hardware</a></li>
-  <li><a href="#development" id="toc-development" class="nav-link" data-scroll-target="#development">In development</a></li>
-  <li><a href="#how" id="toc-how" class="nav-link" data-scroll-target="#how">How it works</a></li>
-  <li><a href="#roadmap" id="toc-roadmap" class="nav-link" data-scroll-target="#roadmap">Roadmap</a></li>
-  <li><a href="#try" id="toc-try" class="nav-link" data-scroll-target="#try">Try it</a></li>
-  <li><a href="#build" id="toc-build" class="nav-link" data-scroll-target="#build">Build from source</a></li>
-  <li><a href="#how-built" id="toc-how-built" class="nav-link" data-scroll-target="#how-built">How it is built</a></li>
+  <li><a href="#try" id="toc-try" class="nav-link active" data-scroll-target="#try">Can I try it?</a></li>
+  <li><a href="#status" id="toc-status" class="nav-link" data-scroll-target="#status">What it does today</a></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">What it does not do yet</a></li>
+  <li><a href="#roadmap" id="toc-roadmap" class="nav-link" data-scroll-target="#roadmap">Where the project is going</a></li>
+  <li><a href="#how-built" id="toc-how-built" class="nav-link" data-scroll-target="#how-built">How it is made</a></li>
+  <li><a href="#technical" id="toc-technical" class="nav-link" data-scroll-target="#technical">Technical details</a></li>
   <li><a href="#license" id="toc-license" class="nav-link" data-scroll-target="#license">License</a></li>
   </ul>
 </nav>
@@ -193,30 +155,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Tucuxi (<em>too-KOO-shee</em>) is an experimental compatibility layer for the Wii U. It runs Wii software in Wii U mode, as an ordinary Aroma application, instead of switching the console into vWii.</p>
-<p>It is early. Tucuxi runs a handful of unmodified libogc homebrew programs and cannot run games yet. There is no sound, no disc boot, and much of what a retail Wii title expects is still missing. What does work has been tested on a retail console, and the compatibility list says exactly how far it goes.</p>
+<p>Tucuxi (<em>too-KOO-shee</em>) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.</p>
+<p>It is very early. At the moment it runs a few small homebrew programs and cannot run Wii games. There is no sound yet.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where things stand
+<span class="screen-reader-only">Note</span>If you want to play Wii games
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The current preview is <strong>0.2.1</strong>. It runs a small number of libogc homebrew programs on a retail Wii U and draws their GX graphics through GX2. It does not run Wii games.</p>
-<p>If you want to play Wii games today, use vWii or <a href="https://dolphin-emu.org/">Dolphin</a>. Tucuxi is not trying to replace either of them yet.</p>
+<p>Use vWii or <a href="https://dolphin-emu.org/">Dolphin</a> on a PC. Tucuxi is not an alternative to either of them yet, and it will not be for a while.</p>
 </div>
 </div>
-<section id="start" class="level2">
-<h2 class="anchored" data-anchor-id="start">Start here</h2>
-<ul>
-<li><strong><a href="https://compat.tucuxi-emu.app/">Compatibility list</a></strong> — every program that has been tried, what happened, and on which build. This is the honest measure of the project.</li>
-<li><strong><a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md">Installing Tucuxi</a></strong> — what you need and how to put it on an SD card.</li>
-<li><strong><a href="https://github.com/tucuxi-emu/tucuxi">Source and issues</a></strong> — the code, the open work and the hardware reports.</li>
-<li><strong><a href="https://github.com/tucuxi-emu/tucuxi/releases">Releases</a></strong> — every preview build, including the current one.</li>
-</ul>
+<section id="try" class="level2">
+<h2 class="anchored" data-anchor-id="try">Can I try it?</h2>
+<p>If you have a retail Wii U with <a href="https://aroma.foryour.cafe/">Aroma</a> and an SD card, yes. It takes a few minutes, and you can remove it from the SD card afterwards.</p>
+<p><a href="https://github.com/tucuxi-emu/tucuxi/releases" class="btn btn-primary btn-sm">Download the preview</a> <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md" class="btn btn-outline-secondary btn-sm">How to install it</a> <a href="https://compat.tucuxi-emu.app/" class="btn btn-outline-secondary btn-sm">What runs today</a></p>
 <div id="fig-threading" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-threading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -229,161 +186,41 @@ Figure&nbsp;1: The devkitPro threading demo — real, unmodified libogc homebrew
 </div>
 </section>
 <section id="status" class="level2">
-<h2 class="anchored" data-anchor-id="status">What works, and what doesn’t</h2>
-<p>Everything below has been run on a retail Wii U with Aroma, not only on a host machine.</p>
-<p><strong>Working.</strong> A Broadway interpreter with integer, floating point and paired singles, and the supervisor model behind it. Guest MEM1 and MEM2 mapped into the Wii U’s address space. IOS services behind the real IPC interface. Retrace-timed video output to the TV and GamePad. GX command capture and translation to GX2, with textures and TEV shaders. GamePad buttons driving a virtual Wii Remote. A same-ISA block recompiler that runs guest code natively on Espresso.</p>
-<p><strong>Not working yet.</strong> Wii games. Audio — the DSP is emulated and mixed, but nothing is played. Motion, IR and controller extensions. Disc boot. Guest SD card and networking in the released build. Culling and logic ops in the graphics path.</p>
-<p><strong>Speed, for what it is worth.</strong> <code>gx_cpu_bench</code> reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Both runs produce the same checksum. It is a benchmark, not a game.</p>
-</section>
-<section id="hardware" class="level2">
-<h2 class="anchored" data-anchor-id="hardware">On real hardware</h2>
-<p>Emulation is easy to fool on a host machine, so the results that matter are checked on a retail console. The host VM and the Wii U are expected to agree down to the benchmark checksum.</p>
-<div id="fig-bench" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-bench-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="assets/wiiu-gx-cpu-bench.gif" class="img-fluid quarto-figure quarto-figure-center figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bench-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. This capture is the interpreter (7.5 fps); with the block recompiler the same benchmark runs at 42 fps.
-</figcaption>
-</figure>
-</div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Run</th>
-<th style="text-align: right;">Instructions per second</th>
-<th style="text-align: right;">Frame rate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Interpreter</td>
-<td style="text-align: right;">3.98 MIPS</td>
-<td style="text-align: right;">7.5 fps</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Block recompiler</td>
-<td style="text-align: right;">22.4 MIPS</td>
-<td style="text-align: right;">42 fps</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="development" class="level2">
-<h2 class="anchored" data-anchor-id="development">In development</h2>
-<p>On <code>main</code>, not yet in a release:</p>
+<h2 class="anchored" data-anchor-id="status">What it does today</h2>
 <ul>
-<li><strong>A launcher menu.</strong> Tucuxi lists the homebrew on the Wii’s SD card by its <code>meta.xml</code> name and version, hands the chosen program to Tucuxi VM, and returns to the menu when it exits.</li>
-<li><strong>An SD card and a network for programs.</strong> The Wii’s SD card is a folder on the Wii U’s card, and guest sockets resolve host names and transfer data. That is enough for LibreShop to browse the Open Shop Channel, install an app, and have it appear in the launcher.</li>
-<li><strong>One archive per release.</strong> The next release extracts onto the root of the SD card with the launcher, the VM, sample programs, LibreShop and a guide, instead of loose files.</li>
+<li>Runs a small number of unmodified Wii homebrew programs on a retail console.</li>
+<li>Draws their graphics on the TV and the GamePad.</li>
+<li>Uses the GamePad’s buttons as the program’s Wii Remote.</li>
+<li>Two sample programs in the download let you see it working straight away.</li>
 </ul>
 </section>
-<section id="how" class="level2">
-<h2 class="anchored" data-anchor-id="how">How it works</h2>
-<ol type="1">
-<li><strong>Correctness first.</strong> A portable interpreter is the bring-up engine and the reference implementation. Every recompiled block and every device is tested against it before it reaches the console.</li>
-<li><strong>Recreate the environment.</strong> Guest memory is mapped, supervisor state and hardware registers are modelled, and IOS services sit behind the real IPC interface, so unmodified software runs rather than being patched.</li>
-<li><strong>Translate graphics.</strong> GX command streams are captured from the guest, decoded into draw packets, and drawn with GX2.</li>
-<li><strong>Then go fast.</strong> Espresso runs Broadway’s instruction set, so a same-ISA recompiler can pass most instructions through unchanged. It runs native blocks and falls back to the interpreter per instruction.</li>
-</ol>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">What it does not do yet</h2>
+<ul>
+<li><strong>Play Wii games.</strong> Not one, and not close.</li>
+<li><strong>Sound.</strong> Audio is emulated but not played.</li>
+<li><strong>Motion controls.</strong> Buttons work; pointing and shaking do not.</li>
+<li><strong>Discs.</strong> It runs programs from your SD card, not from a disc.</li>
+<li><strong>Most homebrew.</strong> A handful of programs work. The <a href="https://compat.tucuxi-emu.app/">compatibility list</a> shows every one that has been tried and what happened.</li>
+</ul>
 </section>
 <section id="roadmap" class="level2">
-<h2 class="anchored" data-anchor-id="roadmap">Roadmap</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Stage</th>
-<th style="text-align: left;">State</th>
-<th style="text-align: left;">What it means</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">M0 Foundations</td>
-<td style="text-align: left;">Reached</td>
-<td style="text-align: left;">Unmodified libogc homebrew runs and draws on a Wii U.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">M1 Textured graphics</td>
-<td style="text-align: left;">Reached</td>
-<td style="text-align: left;">Textures, TEV and raster state reach the screen.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">M2 Speed</td>
-<td style="text-align: left;">In progress</td>
-<td style="text-align: left;">About 22 MIPS today; the 60 fps target is not met.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">M3 Wii Remote input</td>
-<td style="text-align: left;">Partial</td>
-<td style="text-align: left;">Buttons work. Motion and IR are open.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">M4 Homebrew compatibility</td>
-<td style="text-align: left;">Started</td>
-<td style="text-align: left;">More open-source homebrew runs and is playable: threads, storage, audio.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">M5 Disc boot</td>
-<td style="text-align: left;">Planned</td>
-<td style="text-align: left;">A disc image you own boots to its title screen.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">M6 First release</td>
-<td style="text-align: left;">Planned</td>
-<td style="text-align: left;">Something people can install and use without building anything.</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="try" class="level2">
-<h2 class="anchored" data-anchor-id="try">Try it</h2>
-<p>Preview 0.2.1 ships as <code>vm_test.wuhb</code>, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.</p>
-<ol type="1">
-<li>Install <a href="https://aroma.foryour.cafe/">Aroma</a>.</li>
-<li>Copy <code>vm_test.wuhb</code> to <code>sd:/wiiu/apps/</code>.</li>
-<li>Copy a Wii <code>.dol</code> — or the included <code>console_demo.dol</code> — to <code>sd:/wiiu/vm/test.dol</code>.</li>
-<li>Launch <strong>Tucuxi</strong> from the Wii U Menu. The GamePad becomes the program’s Wii Remote; HOME leaves.</li>
-</ol>
-<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/vm_test.wuhb" class="btn btn-primary btn-sm">Download vm_test.wuhb (3.1 MB)</a> <a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/console_demo.dol" class="btn btn-outline-secondary btn-sm">console_demo.dol</a> <a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/wpad_test.dol" class="btn btn-outline-secondary btn-sm">wpad_test.dol</a></p>
-<p><code>wpad_test.dol</code> lights each button of the virtual remote as you hold it, which is the quickest way to check input.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Next release
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The launcher, the SD card and the network above are on <code>main</code> and will ship in one SD-card archive, so installing becomes “extract onto the card”. Until then, the steps above describe 0.2.1.</p>
-</div>
-</div>
-</section>
-<section id="build" class="level2">
-<h2 class="anchored" data-anchor-id="build">Build from source</h2>
-<p>On Linux or macOS with CMake, a C11 compiler and Python 3, run the host VM and every C and Python test:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tools/check.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run a Wii program through the interpreter:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cpu/build/run_guest</span> program.dol 150000000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Set <code>WII_XFB_DUMP</code> to save what the program shows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">WII_XFB_DUMP</span><span class="op">=</span>screen.ppm <span class="ex">cpu/build/run_guest</span> program.dol</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="roadmap">Where the project is going</h2>
+<p>Next is making installation simple: one archive to extract onto your SD card, a menu to pick programs from, and LibreShop included so you can download more homebrew from the console itself. Then the slower work of making more programs run properly, and eventually starting a game.</p>
+<p>The <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md">roadmap</a> has the detail, and the <a href="https://github.com/tucuxi-emu/tucuxi/issues">issue tracker</a> is where the work is.</p>
 </section>
 <section id="how-built" class="level2">
-<h2 class="anchored" data-anchor-id="how-built">How it is built</h2>
-<p>Tucuxi is human-designed and AI-implemented, and it is checked on real hardware. The architecture and major engineering decisions are the maintainer’s. Most of the code is written by AI coding agents under that direction, then reviewed, covered by host tests, and verified on a retail Wii U. Nothing reaches <code>main</code> without a pull request.</p>
-<p><a href="https://github.com/tucuxi-emu/tucuxi/blob/main/README.md#how-this-project-is-built-ai-disclosure">Read the full disclosure</a>.</p>
+<h2 class="anchored" data-anchor-id="how-built">How it is made</h2>
+<p>Tucuxi is designed and reviewed by one person, and most of the code is written by AI coding agents working under that direction. Every change is reviewed, tested, and checked on a real Wii U before it is released. If that matters to you, the <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/README.md#how-this-project-is-built-ai-disclosure">full disclosure</a> explains exactly how it works, including where it does not.</p>
+</section>
+<section id="technical" class="level2">
+<h2 class="anchored" data-anchor-id="technical">Technical details</h2>
+<p>If you want the engineering — how the CPU, graphics and IOS emulation work, the benchmarks, and how to build it yourself — that lives on its own page so it stays out of the way here.</p>
+<p><a href="technical.html" class="btn btn-outline-secondary btn-sm">How Tucuxi works</a></p>
 </section>
 <section id="license" class="level2">
 <h2 class="anchored" data-anchor-id="license">License</h2>
-<p>Tucuxi is free software under the <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/LICENSE">GNU General Public License, version 2 or later</a>. That keeps it compatible with Dolphin’s license, so code can move between the projects in either direction.</p>
+<p>Tucuxi is free software under the <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/LICENSE">GNU General Public License, version 2 or later</a>, the same license family as Dolphin. It is not affiliated with or endorsed by Nintendo, and it contains no Nintendo code, firmware, keys or games.</p>
 
 
 </section>
