@@ -11,11 +11,11 @@ To do that, it recreates the machine a Wii program expects: a Broadway CPU, gues
 The name is a small river dolphin, a nod to [Dolphin](https://dolphin-emu.org/), the Wii emulator for PCs.
 
 ::: {.callout-note}
-## Preview 0.1.1
+## Preview 0.2.1
 
-Tucuxi runs real, unmodified libogc homebrew on a retail Wii U — including the devkitPro threading demo. It cannot run games yet, and there is no controller input or sound.
+Tucuxi runs real, unmodified libogc homebrew on a retail Wii U, including programs from outside the project. The GamePad acts as the guest's Wii Remote, textured GX graphics reach the screen, and a program now runs until it exits, with no instruction limit. It cannot run games yet, and there is no sound.
 
-[Download the preview](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1){.btn .btn-primary .btn-sm}
+[Download the preview](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.2.1){.btn .btn-primary .btn-sm}
 [Read the docs](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md){.btn .btn-outline-secondary .btn-sm}
 :::
 
@@ -23,16 +23,25 @@ Tucuxi runs real, unmodified libogc homebrew on a retail Wii U — including the
 
 ## What works today {#status}
 
-Preview 0.1.1 runs real, unmodified libogc homebrew on a retail Wii U, including the devkitPro threading demo. Simple GX programs draw through GX2. Games do not run yet.
+Preview 0.2.1 runs unmodified libogc homebrew on a retail Wii U, including programs built outside the project. Games do not run yet.
 
 - **CPU.** Broadway interpreter with integer, floating point and paired singles, plus the supervisor model: SPRs, BATs, exceptions and the decrementer. A same-ISA block recompiler runs guest code natively on Espresso. *Hardware verified.*
 - **Memory.** Guest MEM1 and MEM2 are mapped into the Wii U address space with `OSMapMemory`. Programs run at the addresses they expect, with supervisor state modelled by the VM. *Hardware verified.*
 - **IOS.** IPC mailbox with asynchronous replies and interrupts, an ES title ID, `/dev/fs` with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and `/dev/di` over a disc image on the host. *Host tested.*
 - **Video.** Retrace interrupts are timed from the guest's own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad. *Hardware verified.*
-- **Graphics.** GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, and TEV/BP state shadowing. The GX2 renderer draws coloured geometry; textures and TEV do not reach the screen yet. *Hardware verified.*
-- **Speed.** `gx_cpu_bench` reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Same checksum. *Hardware verified.*
+- **Graphics.** GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. Textured, TEV-shaded geometry reaches the screen, and EFB copies are captured. *Hardware verified.*
+- **Input.** The GamePad's buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead. No motion and no HOME pass through. *Hardware verified.*
+- **Speed.** `gx_cpu_bench` reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Same checksum, reproduced on 0.2.x at 21.9 MIPS. *Hardware verified.*
 
-**Not yet:** Wii games, controller input, audio, textures and TEV on screen, EFB copies, disc boot.
+**Not yet:** Wii games, audio, guest SD card and network, motion controls, disc boot.
+
+## In development {#development}
+
+On `main`, not yet in a release:
+
+- **A launcher menu.** Tucuxi lists the homebrew on the Wii's SD card by its `meta.xml` name and version, hands the chosen program to Tucuxi VM, and comes back to the menu when it exits. The launcher itself is a small app again, and HOME opens and closes cleanly.
+- **An SD card and a network for programs.** The Wii's SD card is a folder on the Wii U's card, and guest sockets resolve host names and transfer data. That is enough for LibreShop to browse the Open Shop Channel, download and install an app, which then appears in the launcher.
+- **One archive per release.** The next release extracts onto the root of the SD card with the launcher, the VM, sample programs, LibreShop and a guide, instead of loose files.
 
 ## On real hardware {#hardware}
 
@@ -57,27 +66,32 @@ Measured on a retail Wii U running Aroma. Both runs produce the same checksum.
 ## Roadmap {#roadmap}
 
 - **M0 Foundations — Done.** Unmodified libogc homebrew runs and draws on a Wii U.
-- **M1 Textured graphics — Started.** Textures, TEV and raster state reach the screen.
-- **M2 Speed — Started.** A same-ISA recompiler; the CPU benchmark at 60 fps.
-- **M3 Wii Remote input — Started.** Guest WPAD reads a Wii Remote through the emulated Bluetooth stack.
-- **M4 Homebrew compatibility — Planned.** More open-source homebrew runs and is playable: threads, storage, audio.
+- **M1 Textured graphics — Done.** Textures, TEV and raster state reach the screen.
+- **M2 Speed — In progress.** The recompiler runs at about 22 MIPS; the 60 fps target is not met yet.
+- **M3 Wii Remote input — Done for buttons.** Motion and IR are still open.
+- **M4 Homebrew compatibility — Started.** More open-source homebrew runs and is playable: threads, storage, audio.
 - **M5 Disc boot — Planned.** A disc image you own boots to its title screen.
 - **M6 First release — Planned.** Something people can install and use without building anything.
 
 ## Try it {#try}
 
-The preview ships as `vm_test.wuhb`, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.
+Preview 0.2.1 ships as `vm_test.wuhb`, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.
 
 1. Install [Aroma](https://aroma.foryour.cafe/).
 2. Copy `vm_test.wuhb` to `sd:/wiiu/apps/`.
 3. Copy a Wii `.dol` — or the included `console_demo.dol` — to `sd:/wiiu/vm/test.dol`.
-4. Launch `vm_test` from the Wii U Menu. HOME leaves.
+4. Launch **Tucuxi** from the Wii U Menu. The GamePad becomes the program's Wii Remote; HOME leaves.
 
-[Download vm_test.wuhb (3.1 MB)](https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/vm_test.wuhb){.btn .btn-primary .btn-sm}
-[console_demo.dol](https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/console_demo.dol){.btn .btn-outline-secondary .btn-sm}
+[Download vm_test.wuhb (3.1 MB)](https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/vm_test.wuhb){.btn .btn-primary .btn-sm}
+[console_demo.dol](https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/console_demo.dol){.btn .btn-outline-secondary .btn-sm}
+[wpad_test.dol](https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/wpad_test.dol){.btn .btn-outline-secondary .btn-sm}
 
-::: {.callout-warning}
-No input yet. A program that waits for a button waits forever. The Wii Remote demo shows "Disconnected".
+`wpad_test.dol` lights each button of the virtual remote as you hold it, which is the quickest way to check input.
+
+::: {.callout-tip}
+## Next release
+
+The launcher, the SD card and the network above are on `main` and will ship in one SD-card archive, so installing becomes "extract onto the card". Until then, the steps above describe 0.2.1.
 :::
 
 ## Build from source {#build}

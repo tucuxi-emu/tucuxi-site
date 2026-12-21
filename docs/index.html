@@ -134,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Docs</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1"> 
+    <a class="nav-link" href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.2.1"> 
 <span class="menu-text">Download</span></a>
   </li>  
 </ul>
@@ -154,6 +154,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#status" id="toc-status" class="nav-link active" data-scroll-target="#status">What works today</a></li>
+  <li><a href="#development" id="toc-development" class="nav-link" data-scroll-target="#development">In development</a></li>
   <li><a href="#hardware" id="toc-hardware" class="nav-link" data-scroll-target="#hardware">On real hardware</a></li>
   <li><a href="#how" id="toc-how" class="nav-link" data-scroll-target="#how">How it works</a></li>
   <li><a href="#roadmap" id="toc-roadmap" class="nav-link" data-scroll-target="#roadmap">Roadmap</a></li>
@@ -196,12 +197,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Preview 0.1.1
+<span class="screen-reader-only">Note</span>Preview 0.2.1
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Tucuxi runs real, unmodified libogc homebrew on a retail Wii U — including the devkitPro threading demo. It cannot run games yet, and there is no controller input or sound.</p>
-<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.1.1" class="btn btn-primary btn-sm">Download the preview</a> <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md" class="btn btn-outline-secondary btn-sm">Read the docs</a></p>
+<p>Tucuxi runs real, unmodified libogc homebrew on a retail Wii U, including programs from outside the project. The GamePad acts as the guest’s Wii Remote, textured GX graphics reach the screen, and a program now runs until it exits, with no instruction limit. It cannot run games yet, and there is no sound.</p>
+<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.2.1" class="btn btn-primary btn-sm">Download the preview</a> <a href="https://github.com/tucuxi-emu/tucuxi/blob/main/docs/README.md" class="btn btn-outline-secondary btn-sm">Read the docs</a></p>
 </div>
 </div>
 <div id="fig-threading" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -216,16 +217,26 @@ Figure&nbsp;1: The devkitPro threading demo — real, unmodified libogc homebrew
 </div>
 <section id="status" class="level2">
 <h2 class="anchored" data-anchor-id="status">What works today</h2>
-<p>Preview 0.1.1 runs real, unmodified libogc homebrew on a retail Wii U, including the devkitPro threading demo. Simple GX programs draw through GX2. Games do not run yet.</p>
+<p>Preview 0.2.1 runs unmodified libogc homebrew on a retail Wii U, including programs built outside the project. Games do not run yet.</p>
 <ul>
 <li><strong>CPU.</strong> Broadway interpreter with integer, floating point and paired singles, plus the supervisor model: SPRs, BATs, exceptions and the decrementer. A same-ISA block recompiler runs guest code natively on Espresso. <em>Hardware verified.</em></li>
 <li><strong>Memory.</strong> Guest MEM1 and MEM2 are mapped into the Wii U address space with <code>OSMapMemory</code>. Programs run at the addresses they expect, with supervisor state modelled by the VM. <em>Hardware verified.</em></li>
 <li><strong>IOS.</strong> IPC mailbox with asynchronous replies and interrupts, an ES title ID, <code>/dev/fs</code> with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and <code>/dev/di</code> over a disc image on the host. <em>Host tested.</em></li>
 <li><strong>Video.</strong> Retrace interrupts are timed from the guest’s own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad. <em>Hardware verified.</em></li>
-<li><strong>Graphics.</strong> GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, and TEV/BP state shadowing. The GX2 renderer draws coloured geometry; textures and TEV do not reach the screen yet. <em>Hardware verified.</em></li>
-<li><strong>Speed.</strong> <code>gx_cpu_bench</code> reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Same checksum. <em>Hardware verified.</em></li>
+<li><strong>Graphics.</strong> GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. Textured, TEV-shaded geometry reaches the screen, and EFB copies are captured. <em>Hardware verified.</em></li>
+<li><strong>Input.</strong> The GamePad’s buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead. No motion and no HOME pass through. <em>Hardware verified.</em></li>
+<li><strong>Speed.</strong> <code>gx_cpu_bench</code> reaches 22.4 MIPS and 42 fps with the recompiler, against 3.98 MIPS and 7.5 fps for the interpreter alone. Same checksum, reproduced on 0.2.x at 21.9 MIPS. <em>Hardware verified.</em></li>
 </ul>
-<p><strong>Not yet:</strong> Wii games, controller input, audio, textures and TEV on screen, EFB copies, disc boot.</p>
+<p><strong>Not yet:</strong> Wii games, audio, guest SD card and network, motion controls, disc boot.</p>
+</section>
+<section id="development" class="level2">
+<h2 class="anchored" data-anchor-id="development">In development</h2>
+<p>On <code>main</code>, not yet in a release:</p>
+<ul>
+<li><strong>A launcher menu.</strong> Tucuxi lists the homebrew on the Wii’s SD card by its <code>meta.xml</code> name and version, hands the chosen program to Tucuxi VM, and comes back to the menu when it exits. The launcher itself is a small app again, and HOME opens and closes cleanly.</li>
+<li><strong>An SD card and a network for programs.</strong> The Wii’s SD card is a folder on the Wii U’s card, and guest sockets resolve host names and transfer data. That is enough for LibreShop to browse the Open Shop Channel, download and install an app, which then appears in the launcher.</li>
+<li><strong>One archive per release.</strong> The next release extracts onto the root of the SD card with the launcher, the VM, sample programs, LibreShop and a guide, instead of loose files.</li>
+</ul>
 </section>
 <section id="hardware" class="level2">
 <h2 class="anchored" data-anchor-id="hardware">On real hardware</h2>
@@ -276,35 +287,36 @@ Figure&nbsp;2: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. 
 <h2 class="anchored" data-anchor-id="roadmap">Roadmap</h2>
 <ul>
 <li><strong>M0 Foundations — Done.</strong> Unmodified libogc homebrew runs and draws on a Wii U.</li>
-<li><strong>M1 Textured graphics — Started.</strong> Textures, TEV and raster state reach the screen.</li>
-<li><strong>M2 Speed — Started.</strong> A same-ISA recompiler; the CPU benchmark at 60 fps.</li>
-<li><strong>M3 Wii Remote input — Started.</strong> Guest WPAD reads a Wii Remote through the emulated Bluetooth stack.</li>
-<li><strong>M4 Homebrew compatibility — Planned.</strong> More open-source homebrew runs and is playable: threads, storage, audio.</li>
+<li><strong>M1 Textured graphics — Done.</strong> Textures, TEV and raster state reach the screen.</li>
+<li><strong>M2 Speed — In progress.</strong> The recompiler runs at about 22 MIPS; the 60 fps target is not met yet.</li>
+<li><strong>M3 Wii Remote input — Done for buttons.</strong> Motion and IR are still open.</li>
+<li><strong>M4 Homebrew compatibility — Started.</strong> More open-source homebrew runs and is playable: threads, storage, audio.</li>
 <li><strong>M5 Disc boot — Planned.</strong> A disc image you own boots to its title screen.</li>
 <li><strong>M6 First release — Planned.</strong> Something people can install and use without building anything.</li>
 </ul>
 </section>
 <section id="try" class="level2">
 <h2 class="anchored" data-anchor-id="try">Try it</h2>
-<p>The preview ships as <code>vm_test.wuhb</code>, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.</p>
+<p>Preview 0.2.1 ships as <code>vm_test.wuhb</code>, a test harness you launch from the Wii U Menu. You need Aroma and a way to copy files to the SD card.</p>
 <ol type="1">
 <li>Install <a href="https://aroma.foryour.cafe/">Aroma</a>.</li>
 <li>Copy <code>vm_test.wuhb</code> to <code>sd:/wiiu/apps/</code>.</li>
 <li>Copy a Wii <code>.dol</code> — or the included <code>console_demo.dol</code> — to <code>sd:/wiiu/vm/test.dol</code>.</li>
-<li>Launch <code>vm_test</code> from the Wii U Menu. HOME leaves.</li>
+<li>Launch <strong>Tucuxi</strong> from the Wii U Menu. The GamePad becomes the program’s Wii Remote; HOME leaves.</li>
 </ol>
-<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/vm_test.wuhb" class="btn btn-primary btn-sm">Download vm_test.wuhb (3.1 MB)</a> <a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.1.1/console_demo.dol" class="btn btn-outline-secondary btn-sm">console_demo.dol</a></p>
-<div class="callout callout-style-default callout-warning callout-titled">
+<p><a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/vm_test.wuhb" class="btn btn-primary btn-sm">Download vm_test.wuhb (3.1 MB)</a> <a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/console_demo.dol" class="btn btn-outline-secondary btn-sm">console_demo.dol</a> <a href="https://github.com/tucuxi-emu/tucuxi/releases/download/v0.2.1/wpad_test.dol" class="btn btn-outline-secondary btn-sm">wpad_test.dol</a></p>
+<p><code>wpad_test.dol</code> lights each button of the virtual remote as you hold it, which is the quickest way to check input.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Tip</span>Next release
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>No input yet. A program that waits for a button waits forever. The Wii Remote demo shows “Disconnected”.</p>
+<p>The launcher, the SD card and the network above are on <code>main</code> and will ship in one SD-card archive, so installing becomes “extract onto the card”. Until then, the steps above describe 0.2.1.</p>
 </div>
 </div>
 </section>
