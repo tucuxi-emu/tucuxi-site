@@ -6,9 +6,9 @@ description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software wi
 
 Tucuxi (*too-KOO-shee*) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.
 
-It is still early. Tucuxi gives you a menu of homebrew apps, an SD card and a network connection for each program, and LibreShop so you can install more from the console itself. It cannot run Wii games, and there is no sound yet.
+It is still early, but it is now usable in the way you would actually want: sixteen of the twenty homebrew programs we test are playable on a retail console, most of them with sound. It cannot run commercial Wii games.
 
-The current release is **0.3.0**, a preview.
+The current release is **0.4.0**, a preview.
 
 ::: {.callout-note}
 ## If you want to play Wii games
@@ -20,7 +20,7 @@ Use vWii or [Dolphin](https://dolphin-emu.org/) on a PC. Tucuxi is not an altern
 
 If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open **Tucuxi** from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.
 
-[Download 0.3.0](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.3.0){.btn .btn-primary .btn-sm}
+[Download 0.4.0](https://github.com/tucuxi-emu/tucuxi/releases){.btn .btn-primary .btn-sm}
 [How to install it](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md){.btn .btn-outline-secondary .btn-sm}
 [What runs today](https://compat.tucuxi-emu.app/){.btn .btn-outline-secondary .btn-sm}
 
@@ -29,22 +29,23 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 ## What it does today {#status}
 
 - Starts unmodified Wii homebrew from a menu, and comes back to the menu when a program exits.
+- Plays music and sound effects on the TV and the GamePad.
+- Supports the Wii Remote's pointer and tilt, and the Nunchuk — with a real remote, or with the GamePad.
 - Gives each program its own SD card and a network connection.
 - Includes LibreShop, so you can download and install homebrew on the console.
 - Draws the program's graphics on the TV and the GamePad, and uses the GamePad's buttons as its Wii Remote.
-- Comes with sample programs, so you can see it working straight away.
 
 ## What it does not do yet {#limits}
 
-- **Play Wii games.** Not one, and not close.
-- **Sound.** Audio is emulated but not played.
-- **Motion controls.** Buttons work; pointing and shaking do not.
-- **Discs.** It runs programs from your SD card, not from a disc.
-- **Most homebrew.** A few programs work well; many are slow, draw incorrectly, or do not start. The [compatibility list](https://compat.tucuxi-emu.app/) shows every one that has been tried and what happened.
+- **Play commercial Wii games.** Not one. Installed titles, WiiWare included, run only on the host VM.
+- **Run at full speed.** Most programs run at a quarter to three quarters of a real Wii's speed, and a heavy one can be far slower.
+- **Draw everything correctly.** Culling, logic operations and some kinds of screen copy are missing, so some 3D programs have faults.
+- **Cover every controller.** No Classic Controller, no MotionPlus, no USB storage.
+- **Run every program.** Sixteen of the twenty we test are usable; the rest either do not start or are too slow. The [compatibility list](https://compat.tucuxi-emu.app/) shows every one that has been tried and what happened.
 
 ## Where the project is going {#roadmap}
 
-Next is sound, speed and compatibility: making the programs that already start run at a usable frame rate, and getting more of them to start at all. Disc boot, and eventually games, come after that.
+Next is speed: 0.5.0 aims to get most simple homebrew running at a comfortable rate. Retail software — discs and channels — is the work after that, across 0.6.0 and later.
 
 The [roadmap](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/roadmap.md) has the detail, and the [issue tracker](https://github.com/tucuxi-emu/tucuxi/issues) is where the work is.
 

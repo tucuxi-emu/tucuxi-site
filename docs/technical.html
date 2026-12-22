@@ -200,10 +200,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>IOS.</strong> IPC mailbox with asynchronous replies and interrupts, an ES title ID, <code>/dev/fs</code> with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and <code>/dev/di</code> over a disc image on the host.</li>
 <li><strong>Video.</strong> Retrace interrupts are timed from the guest’s own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad.</li>
 <li><strong>Graphics.</strong> GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. EFB copies are captured.</li>
-<li><strong>Input.</strong> The GamePad’s buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead.</li>
+<li><strong>Input.</strong> The GamePad’s buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead. Since 0.4.0 the pointer, tilt and Nunchuk are reported too, from a real remote or from the GamePad.</li>
+<li><strong>Sound.</strong> libogc’s two DSP mixers, ASND and AESND, are emulated, and the guest’s audio DMA plays on the TV and GamePad through a buffer of about 100 ms. Sound below full speed is stretched at the same pitch.</li>
 <li><strong>Platform.</strong> A launcher menu lists the homebrew on the emulated SD card and returns to the menu when a program exits. Programs get an SD card and TCP/UDP sockets with host lookups. LibreShop 0.2 is bundled.</li>
 </ul>
-<p><strong>Not yet:</strong> Wii games, audio output, guest SD card and network in the released build, motion controls, disc boot, culling and logic ops.</p>
+<p><strong>Not yet:</strong> commercial Wii games, disc boot, Classic Controller and MotionPlus, USB storage, culling and logic ops.</p>
 </section>
 <section id="hardware" class="level2">
 <h2 class="anchored" data-anchor-id="hardware">Benchmarks</h2>
@@ -239,7 +240,7 @@ Figure&nbsp;1: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. 
 </tr>
 </tbody>
 </table>
-<p>Measured on a retail Wii U running Aroma. Both runs produce the same checksum.</p>
+<p>Measured on a retail Wii U running Aroma, on a 0.2.x build. Both runs produce the same checksum. 0.4.0 translates more of a program’s code, floating point included, and runs substantially faster, but this comparison has not been repeated for this page.</p>
 </section>
 <section id="how" class="level2">
 <h2 class="anchored" data-anchor-id="how">How it works</h2>
@@ -279,17 +280,17 @@ Figure&nbsp;1: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. 
 <tr class="odd">
 <td style="text-align: left;">M2 Speed</td>
 <td style="text-align: left;">In progress</td>
-<td style="text-align: left;">About 22 MIPS today; the 60 fps target is not met.</td>
+<td style="text-align: left;">The focus of 0.5.0: most simple homebrew at a comfortable rate, and the benchmark at 60 fps.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">M3 Wii Remote input</td>
-<td style="text-align: left;">Partial</td>
-<td style="text-align: left;">Buttons work. Motion and IR are open.</td>
+<td style="text-align: left;">Reached for common use</td>
+<td style="text-align: left;">Buttons, pointer, tilt and Nunchuk work; MotionPlus and the Classic Controller are open.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">M4 Homebrew compatibility</td>
-<td style="text-align: left;">Started</td>
-<td style="text-align: left;">More open-source homebrew runs and is playable: threads, storage, audio.</td>
+<td style="text-align: left;">Reached for the listed programs</td>
+<td style="text-align: left;">Sixteen of the twenty programs on the homebrew list are usable on a Wii U.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">M5 Disc boot</td>
