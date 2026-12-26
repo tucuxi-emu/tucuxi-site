@@ -48,8 +48,8 @@ Measured on a retail Wii U running Aroma, on a 0.2.x build. Both runs produce th
 | Stage | State | What it means |
 |:--|:--|:--|
 | M0 Foundations | Reached | Unmodified libogc homebrew runs and draws on a Wii U. |
-| M1 Textured graphics | Reached | Textures, TEV and raster state reach the screen. |
-| M2 Speed | In progress | The focus of 0.5.0: most simple homebrew at a comfortable rate, and the benchmark at 60 fps. |
+| M1 Textured graphics | In progress | The focus of 0.5.0: 15 of the 20 features on the graphics list done, and Neverball, SuperTux Wii and ClassiCube drawing a correct picture. |
+| M2 Speed | In progress | Not a release of its own. Known slow spots are fixed when other work reaches that code, so nothing is written twice. |
 | M3 Wii Remote input | Reached for common use | Buttons, pointer, tilt and Nunchuk work; MotionPlus and the Classic Controller are open. |
 | M4 Homebrew compatibility | Reached for the listed programs | Sixteen of the twenty programs on the homebrew list are usable on a Wii U. |
 | M5 Disc boot | Planned | A disc image you own boots to its title screen. |
