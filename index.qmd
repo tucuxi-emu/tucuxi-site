@@ -6,9 +6,9 @@ description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software wi
 
 Tucuxi (*too-KOO-shee*) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.
 
-It is still early, but it is now usable in the way you would actually want: sixteen of the twenty homebrew programs we test are playable on a retail console, most of them with sound. It cannot run commercial Wii games.
+It is still early, but it is now usable in the way you would actually want: sixteen of the twenty homebrew programs we test are playable on a retail console, most of them with sound, from a menu that says how each one runs. It cannot run commercial Wii games.
 
-The current release is **0.4.0**, a preview.
+The current release is **0.4.1**, a preview.
 
 ::: {.callout-note}
 ## If you want to play Wii games
@@ -20,20 +20,23 @@ Use vWii or [Dolphin](https://dolphin-emu.org/) on a PC. Tucuxi is not an altern
 
 If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open **Tucuxi** from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.
 
-[Download 0.4.0](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.4.0){.btn .btn-primary .btn-sm}
+[Download 0.4.1](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.4.1){.btn .btn-primary .btn-sm}
 [How to install it](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md){.btn .btn-outline-secondary .btn-sm}
 [What runs today](https://compat.tucuxi-emu.app/){.btn .btn-outline-secondary .btn-sm}
 
-![The devkitPro threading demo — real, unmodified libogc homebrew — running on a Wii U GamePad.](assets/wiiu-console-threading-gamepad.jpg){#fig-threading fig-align="center" width="70%"}
+![The Tucuxi menu on a Wii U: each app's icon, name and version, with a label for how well it runs.](assets/wiiu-menu.jpg){#fig-menu fig-align="center" width="100%"}
 
 ## What it does today {#status}
 
-- Starts unmodified Wii homebrew from a menu, and comes back to the menu when a program exits.
+- Opens on a menu with each app's icon, name, version and description, and a label for how well it runs — on the TV and the GamePad, with touch, the D-pad or a Wii Remote.
+- Starts unmodified Wii homebrew, and comes back to the menu when a program exits.
 - Plays music and sound effects on the TV and the GamePad.
 - Supports the Wii Remote's pointer and tilt, and the Nunchuk — with a real remote, or with the GamePad.
-- Gives each program its own SD card and a network connection.
-- Includes LibreShop, so you can download and install homebrew on the console.
+- Gives each program its own SD card and a network connection, and includes LibreShop, so you can install more homebrew on the console.
 - Draws the program's graphics on the TV and the GamePad, and uses the GamePad's buttons as its Wii Remote.
+- Shows Aroma's plugin menu and takes screenshots — in the menu, and while a program runs.
+
+![OpenHCL, a homebrew game, running in Tucuxi with sound.](assets/wiiu-openhcl-game.jpg){#fig-openhcl fig-align="center" width="100%"}
 
 ## What it does not do yet {#limits}
 
