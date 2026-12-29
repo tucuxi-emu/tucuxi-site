@@ -16,12 +16,12 @@ Everything below has been run on a retail Wii U with Aroma, not only on a host m
 - **Memory.** Guest MEM1 and MEM2 are mapped into the Wii U address space with `OSMapMemory`. Programs run at the addresses they expect, with supervisor state modelled by the VM.
 - **IOS.** IPC mailbox with asynchronous replies and interrupts, an ES title ID, `/dev/fs` with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and `/dev/di` over a disc image on the host.
 - **Video.** Retrace interrupts are timed from the guest's own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad.
-- **Graphics.** GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. EFB copies are captured.
+- **Graphics.** GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. Since 0.5.0 that includes lighting with up to eight lights, culling, scissor, mipmaps, fog, logic operations, depth textures, and EFB copies at half size, in grey and of the depth.
 - **Input.** The GamePad's buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead. Since 0.4.0 the pointer, tilt and Nunchuk are reported too, from a real remote or from the GamePad.
 - **Sound.** libogc's two DSP mixers, ASND and AESND, are emulated, and the guest's audio DMA plays on the TV and GamePad through a buffer of about 100 ms. Sound below full speed is stretched at the same pitch.
-- **Platform.** A graphical launcher, laid out like the Homebrew Channel's list, shows each app's icon, description and compatibility label, and downloads that list from [compat.tucuxi-emu.app](https://compat.tucuxi-emu.app/api/) when it opens, keeping a copy on the SD card. Programs get an SD card and TCP/UDP sockets with host lookups. LibreShop 0.2 is bundled.
+- **Platform.** A graphical launcher, laid out like the Homebrew Channel's list, shows each app's icon, description and compatibility label, and downloads that list from [compat.tucuxi-emu.app](https://compat.tucuxi-emu.app/api/) when it opens, keeping a copy on the SD card. Programs get an SD card and TCP/UDP sockets with host lookups. A permissions file sets which folders of the card each program can see and change. LibreShop 0.2 and a file manager are bundled.
 
-**Not yet:** commercial Wii games, disc boot, Classic Controller and MotionPlus, USB storage, culling and logic ops.
+**Not yet:** commercial Wii games, disc boot, Classic Controller and MotionPlus, USB storage, indirect textures, texture coordinates from lights, and reading the framebuffer back from a program.
 
 ## Benchmarks {#hardware}
 
@@ -48,10 +48,10 @@ Measured on a retail Wii U running Aroma, on a 0.2.x build. Both runs produce th
 | Stage | State | What it means |
 |:--|:--|:--|
 | M0 Foundations | Reached | Unmodified libogc homebrew runs and draws on a Wii U. |
-| M1 Textured graphics | In progress | The focus of 0.5.0. 11 of the 20 features on the graphics list are done on `main`; 0.5.0 needs 15, and Neverball, SuperTux Wii and ClassiCube drawing a correct picture. |
+| M1 Textured graphics | In progress | 0.5.0 met its goal: 16 of the 20 features on the graphics list are done (15 were needed), and Neverball, SuperTux Wii and ClassiCube draw a correct picture. |
 | M2 Speed | In progress | Not a release of its own. Known slow spots are fixed when other work reaches that code, so nothing is written twice. |
 | M3 Wii Remote input | Reached for common use | Buttons, pointer, tilt and Nunchuk work; MotionPlus and the Classic Controller are open. |
-| M4 Homebrew compatibility | Reached for the listed programs | Sixteen of the twenty programs on the homebrew list are usable on a Wii U. |
+| M4 Homebrew compatibility | Reached for the listed programs | Seventeen of the twenty programs on the homebrew list are usable on a Wii U. |
 | M5 Disc boot | Planned | A disc image you own boots to its title screen. |
 | M6 First release | Reached | 0.3.0 installs from one archive and runs without building anything. |
 
