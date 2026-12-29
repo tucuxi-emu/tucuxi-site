@@ -199,12 +199,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Memory.</strong> Guest MEM1 and MEM2 are mapped into the Wii U address space with <code>OSMapMemory</code>. Programs run at the addresses they expect, with supervisor state modelled by the VM.</li>
 <li><strong>IOS.</strong> IPC mailbox with asynchronous replies and interrupts, an ES title ID, <code>/dev/fs</code> with an SD-backed NAND and generated SYSCONF, an emulated Bluetooth controller, and <code>/dev/di</code> over a disc image on the host.</li>
 <li><strong>Video.</strong> Retrace interrupts are timed from the guest’s own registers. The external YUY2 framebuffer is converted to RGB with integer maths and shown at whole-number scales on the TV and GamePad.</li>
-<li><strong>Graphics.</strong> GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. EFB copies are captured.</li>
+<li><strong>Graphics.</strong> GX commands are captured and decoded, with XF transform, indexed vertices, texture decoding for every GX format, TEV/BP state shadowing, and shaders generated per TEV state. Since 0.5.0 that includes lighting with up to eight lights, culling, scissor, mipmaps, fog, logic operations, depth textures, and EFB copies at half size, in grey and of the depth.</li>
 <li><strong>Input.</strong> The GamePad’s buttons drive a virtual Wii Remote in slot 0: D-pad, A, B, X as 1, Y as 2, + and −. A real Wii Remote paired with the console takes the slot instead. Since 0.4.0 the pointer, tilt and Nunchuk are reported too, from a real remote or from the GamePad.</li>
 <li><strong>Sound.</strong> libogc’s two DSP mixers, ASND and AESND, are emulated, and the guest’s audio DMA plays on the TV and GamePad through a buffer of about 100 ms. Sound below full speed is stretched at the same pitch.</li>
-<li><strong>Platform.</strong> A graphical launcher, laid out like the Homebrew Channel’s list, shows each app’s icon, description and compatibility label, and downloads that list from <a href="https://compat.tucuxi-emu.app/api/">compat.tucuxi-emu.app</a> when it opens, keeping a copy on the SD card. Programs get an SD card and TCP/UDP sockets with host lookups. LibreShop 0.2 is bundled.</li>
+<li><strong>Platform.</strong> A graphical launcher, laid out like the Homebrew Channel’s list, shows each app’s icon, description and compatibility label, and downloads that list from <a href="https://compat.tucuxi-emu.app/api/">compat.tucuxi-emu.app</a> when it opens, keeping a copy on the SD card. Programs get an SD card and TCP/UDP sockets with host lookups. A permissions file sets which folders of the card each program can see and change. LibreShop 0.2 and a file manager are bundled.</li>
 </ul>
-<p><strong>Not yet:</strong> commercial Wii games, disc boot, Classic Controller and MotionPlus, USB storage, culling and logic ops.</p>
+<p><strong>Not yet:</strong> commercial Wii games, disc boot, Classic Controller and MotionPlus, USB storage, indirect textures, texture coordinates from lights, and reading the framebuffer back from a program.</p>
 </section>
 <section id="hardware" class="level2">
 <h2 class="anchored" data-anchor-id="hardware">Benchmarks</h2>
@@ -275,7 +275,7 @@ Figure&nbsp;1: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. 
 <tr class="even">
 <td style="text-align: left;">M1 Textured graphics</td>
 <td style="text-align: left;">In progress</td>
-<td style="text-align: left;">The focus of 0.5.0. 11 of the 20 features on the graphics list are done on <code>main</code>; 0.5.0 needs 15, and Neverball, SuperTux Wii and ClassiCube drawing a correct picture.</td>
+<td style="text-align: left;">0.5.0 met its goal: 16 of the 20 features on the graphics list are done (15 were needed), and Neverball, SuperTux Wii and ClassiCube draw a correct picture.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">M2 Speed</td>
@@ -290,7 +290,7 @@ Figure&nbsp;1: <code>gx_cpu_bench</code> drawing through GX2 on a retail Wii U. 
 <tr class="odd">
 <td style="text-align: left;">M4 Homebrew compatibility</td>
 <td style="text-align: left;">Reached for the listed programs</td>
-<td style="text-align: left;">Sixteen of the twenty programs on the homebrew list are usable on a Wii U.</td>
+<td style="text-align: left;">Seventeen of the twenty programs on the homebrew list are usable on a Wii U.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">M5 Disc boot</td>
