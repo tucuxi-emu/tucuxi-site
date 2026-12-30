@@ -1,14 +1,14 @@
 ---
 title: "Tucuxi"
 subtitle: "Wii software in Wii U mode"
-description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is early and cannot run games yet."
+description-meta: "Tucuxi is an experiment that lets a Wii U run Wii software without switching into vWii. It is early: homebrew runs, and the first few commercial games do, slowly."
 ---
 
 Tucuxi (*too-KOO-shee*) lets a Wii U run Wii software without switching the console into vWii mode. You install it like any other Wii U homebrew app and run a program from your SD card.
 
-It is still early, but it now works in the way you would actually want: seventeen of the twenty homebrew programs we test are usable on a retail console, many of them with sound, from a menu that says how each one runs. It cannot run commercial Wii games.
+It is still early, but it now works in the way you would actually want: seventeen of the twenty homebrew programs we test are usable on a retail console, many of them with sound, from a menu that says how each one runs. Commercial Wii software has only just started to run: one disc game and three WiiWare titles have been tried on the console, and none reaches full speed.
 
-The current release is **0.5.0**, a preview. It draws much more of the Wii's graphics: SuperTux Wii is playable, and Neverball shows a correct picture.
+The current release is **0.6.0**, a preview. It starts games from disc images and installs channels from WAD files, both from its menu.
 
 ::: {.callout-note}
 ## If you want to play Wii games
@@ -20,7 +20,7 @@ Use vWii or [Dolphin](https://dolphin-emu.org/) on a PC. Tucuxi is not an altern
 
 If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD card, yes. Download one archive, extract it onto the root of the SD card, and open **Tucuxi** from the Wii U Menu. It takes a few minutes, and you can remove it afterwards.
 
-[Download 0.5.0](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.5.0){.btn .btn-primary .btn-sm}
+[Download 0.6.0](https://github.com/tucuxi-emu/tucuxi/releases/tag/v0.6.0){.btn .btn-primary .btn-sm}
 [How to install it](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/install.md){.btn .btn-outline-secondary .btn-sm}
 [What runs today](https://compat.tucuxi-emu.app/){.btn .btn-outline-secondary .btn-sm}
 
@@ -30,11 +30,13 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 
 - Opens on a menu with each app's icon, name, version and description, and a label for how well it runs — on the TV and the GamePad, with touch, the D-pad or a Wii Remote.
 - Starts unmodified Wii homebrew, and comes back to the menu when a program exits.
+- Starts games from ISO and WBFS images of discs you own, and installs channels from your WAD files. The keys are read from your own console; Tucuxi contains none.
 - Plays music and sound effects on the TV and the GamePad.
 - Supports the Wii Remote's pointer and tilt, and the Nunchuk — with a real remote, or with the GamePad.
 - Gives programs an SD card and a network connection, and includes LibreShop, so you can install more homebrew on the console.
 - Lets you choose which folders of that SD card each program can see and change, and includes a file manager for it.
 - Draws the program's graphics on the TV and the GamePad, with lighting, fog and smooth textures in 3D, and uses the GamePad's buttons as its Wii Remote.
+- Lets each program have its own settings, and can show its speed over the picture.
 - Shows Aroma's plugin menu and takes screenshots — in the menu, and while a program runs.
 
 ![OpenHCL, a homebrew game, running in Tucuxi with sound.](assets/wiiu-openhcl-game.jpg){#fig-openhcl fig-align="center" width="100%"}
@@ -43,7 +45,7 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 
 ## What it does not do yet {#limits}
 
-- **Play commercial Wii games.** Not one. Installed titles, WiiWare included, run only on the host VM.
+- **Play most commercial Wii games.** Few have been tried, so expect most not to work. The disc game runs at about half of a real Wii's speed, two of the WiiWare titles at about a third, and the third one is far too slow to play. Games that need MotionPlus do not get past asking for it.
 - **Run at full speed.** A few come close, such as OpenHCL and SuperTux Wii at over 90% of a real Wii's speed. Most run at a quarter to three quarters, and a heavy 3D program at around a tenth.
 - **Draw everything correctly.** Four of the twenty features on our [graphics list](https://github.com/tucuxi-emu/tucuxi/blob/main/docs/graphics.md) are missing, water and heat haze among them, and some programs show small faults.
 - **Cover every controller.** No Classic Controller, no MotionPlus, no USB storage.
@@ -51,7 +53,7 @@ If you have a retail Wii U with [Aroma](https://aroma.foryour.cafe/) and an SD c
 
 ## Where the project is going {#roadmap}
 
-0.5.0 was about graphics, and it met its goal: Neverball, SuperTux Wii and ClassiCube draw a correct picture. Next is retail software — discs and channels — over several releases up to 1.0.0. The four graphics features still missing are done along the way.
+0.6.0 brought the first retail software: channels, and a disc game that is played well past its title screen. The releases up to 1.0.0 are about running more of it, at a speed worth playing. The four graphics features still missing are done along the way.
 
 Speed does not get its own release. The slow parts are fixed when other work reaches the same code, so that nothing is written twice.
 
